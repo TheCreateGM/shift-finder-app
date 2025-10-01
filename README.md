@@ -1,97 +1,188 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Shift Finder App
 
-# Getting Started
+A React Native CLI application that displays a list of available part-time shifts based on the user's geolocation.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Overview
 
-## Step 1: Start Metro
+This application allows users to find nearby part-time job shifts by requesting their precise geolocation and fetching relevant opportunities from a remote API. The app demonstrates modern React Native development practices with MobX state management, optimized performance, and clean architecture.
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Features
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- **Geolocation Integration**: Requests precise user location on first launch
+- **Shift Discovery**: Fetches available shifts based on user coordinates
+- **Detailed Views**: Comprehensive shift information with company details
+- **Real-time Data**: Shows current worker count vs. required positions
+- **Performance Optimized**: Uses React.memo, useMemo, and useCallback for optimal rendering
+- **Modern UI**: Clean, intuitive interface with proper loading states and error handling
 
-```sh
-# Using npm
-npm start
+## Technical Stack
 
-# OR using Yarn
-yarn start
+- **React Native CLI** (0.81.4) - No Expo dependencies
+- **MobX** - State management with reactive programming
+- **TypeScript** - Type-safe development
+- **React Navigation** - Screen navigation and routing
+- **Geolocation** - Location services integration
+- **Performance Utils** - Custom optimization utilities
+
+## Project Structure
+
+```
+src/
+├── components/          # Reusable UI components
+│   ├── ShiftCard.tsx   # Shift list item component
+│   └── DefaultLogo.tsx # Company logo placeholder
+├── models/             # TypeScript interfaces
+│   └── Shift.ts        # Shift data models
+├── navigation/          # Navigation configuration
+│   └── AppNavigator.tsx
+├── screens/            # Application screens
+│   ├── ShiftsListScreen.tsx
+│   └── ShiftDetailsScreen.tsx
+├── services/           # External service integrations
+│   ├── GeolocationService.ts
+│   ├── ShiftApiService.ts
+│   └── MockDataService.ts
+├── stores/             # MobX state stores
+│   └── ShiftStore.ts
+└── utils/              # Utility functions
+    └── PerformanceUtils.ts
 ```
 
-## Step 2: Build and run your app
+## Functional Requirements
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+### ✅ Geolocation
+- Requests precise user location on first launch
+- Handles permission requests gracefully
+- Provides fallback for denied permissions
 
-### Android
+### ✅ Shift Data
+- Fetches shifts using coordinates: `https://mobile.handswork.pro/api/shift?lat={lat}&lng={lng}`
+- Displays comprehensive shift information
+- Shows real-time availability status
 
-```sh
-# Using npm
-npm run android
+### ✅ Navigation
+- List view with shift cards
+- Detailed view for individual shifts
+- Smooth transitions between screens
 
-# OR using Yarn
-yarn android
-```
+### ✅ Data Management
+- MobX store for reactive state management
+- Cached data to avoid unnecessary API calls
+- Error handling and loading states
 
-### iOS
+## Data Fields
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+The application handles the following shift data fields:
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+- `logo` - Employer's logo URL
+- `address` - Shift location address
+- `companyName` - Employer company name
+- `dateStartByCity` - Shift start date
+- `timeStartByCity` - Start time
+- `timeEndByCity` - End time
+- `currentWorkers` - Number of people already hired
+- `planWorkers` - Number of people required
+- `workTypes` - Service type name
+- `priceWorker` - Shift payment amount (in rubles)
+- `customerFeedbacksCount` - Number of customer reviews
+- `customerRating` - Employer rating (maximum 5)
 
-```sh
-bundle install
-```
+## Performance Optimizations
 
-Then, and every time you update your native dependencies, run:
+- **React.memo**: Prevents unnecessary re-renders of components
+- **useMemo**: Caches expensive calculations
+- **useCallback**: Optimizes function references
+- **Custom utilities**: Centralized formatting and status calculations
+- **Efficient list rendering**: Optimized FlatList implementation
 
-```sh
-bundle exec pod install
-```
+## Installation & Setup
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+### Prerequisites
+- Node.js (v16 or higher)
+- React Native CLI
+- Android Studio (for Android development)
+- Xcode (for iOS development)
 
-```sh
-# Using npm
-npm run ios
+### Installation Steps
 
-# OR using Yarn
-yarn ios
-```
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd ShiftFinderApp
+   ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+3. **iOS Setup** (macOS only)
+   ```bash
+   cd ios && pod install && cd ..
+   ```
 
-## Step 3: Modify your app
+4. **Run the application**
+   ```bash
+   # Android
+   npx react-native run-android
+   
+   # iOS
+   npx react-native run-ios
+   ```
 
-Now that you have successfully run the app, let's make changes!
+## Development Notes
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+### Mock Data
+The application currently uses mock data for development and testing. To switch to the production API:
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+1. Open `src/services/ShiftApiService.ts`
+2. Comment out the mock data section
+3. Uncomment the production API call section
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+### Permissions
+- **Android**: Location permissions are configured in `android/app/src/main/AndroidManifest.xml`
+- **iOS**: Location usage description is set in `ios/ShiftFinderApp/Info.plist`
 
-## Congratulations! :tada:
+### State Management
+The app uses MobX for state management with a single `ShiftStore` that manages:
+- Shift data
+- Loading states
+- Error handling
+- User location
+- Selected shift details
 
-You've successfully run and modified your React Native App. :partying_face:
+## API Integration
 
-### Now what?
+The application integrates with the Handswork API:
+- **Base URL**: `https://mobile.handswork.pro/api`
+- **Endpoint**: `/shift?lat={latitude}&lng={longitude}`
+- **Method**: GET
+- **Response**: Array of shift objects
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+## Limitations & Considerations
 
-# Troubleshooting
+- **No Expo**: Built with React Native CLI only
+- **Location Dependency**: Requires location permissions to function
+- **Network Required**: Needs internet connection for data fetching
+- **Platform Specific**: Separate builds for Android and iOS
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+## Future Enhancements
 
-# Learn More
+- Push notifications for new shifts
+- User authentication and profiles
+- Shift application tracking
+- Offline data caching
+- Advanced filtering and search
+- Map integration for shift locations
 
-To learn more about React Native, take a look at the following resources:
+## Contributing
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+This project follows standard React Native development practices:
+- TypeScript for type safety
+- MobX for state management
+- Component-based architecture
+- Performance-first approach
+
+## License
+
+This project is created for demonstration purposes as part of a technical assessment.
