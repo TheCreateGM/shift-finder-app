@@ -50,22 +50,22 @@ src/
 
 ## Functional Requirements
 
-### ✅ Geolocation
+### Geolocation
 - Requests precise user location on first launch
 - Handles permission requests gracefully
 - Provides fallback for denied permissions
 
-### ✅ Shift Data
+### Shift Data
 - Fetches shifts using coordinates: `https://mobile.handswork.pro/api/shift?lat={lat}&lng={lng}`
 - Displays comprehensive shift information
 - Shows real-time availability status
 
-### ✅ Navigation
+### Navigation
 - List view with shift cards
 - Detailed view for individual shifts
 - Smooth transitions between screens
 
-### ✅ Data Management
+### Data Management
 - MobX store for reactive state management
 - Cached data to avoid unnecessary API calls
 - Error handling and loading states
