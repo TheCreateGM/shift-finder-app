@@ -13,7 +13,7 @@ export const useOptimizedCallback = <T extends (...args: any[]) => any>(
 
 export const useOptimizedMemo = <T>(
   factory: () => T,
-  deps: React.DependencyList | undefined
+  deps: React.DependencyList
 ): T => {
   return useMemo(factory, deps);
 };
@@ -25,7 +25,7 @@ export const debounce = <T extends (...args: any[]) => any>(
   func: T,
   wait: number
 ): ((...args: Parameters<T>) => void) => {
-  let timeout: NodeJS.Timeout;
+  let timeout: ReturnType<typeof setTimeout>;
   return (...args: Parameters<T>) => {
     clearTimeout(timeout);
     timeout = setTimeout(() => func(...args), wait);

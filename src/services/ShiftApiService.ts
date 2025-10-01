@@ -13,7 +13,7 @@ export class ShiftApiService {
       // In production, uncomment the API call below
       
       // Simulate API delay
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      await new Promise<void>(resolve => setTimeout(resolve, 1000));
       
       // Return mock data for now
       return MockDataService.generateMockShifts();

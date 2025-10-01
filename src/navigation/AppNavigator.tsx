@@ -38,7 +38,7 @@ const AppNavigator: React.FC<AppNavigatorProps> = ({ shiftStore }) => {
             fontWeight: 'bold',
             fontSize: 18,
           },
-          headerBackTitleVisible: false,
+          headerBackTitle: '',
         }}
       >
         <Stack.Screen
